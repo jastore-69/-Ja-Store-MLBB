@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@JA STORE — Jasa Joki Rank & Joki Gendong Rank MLBB</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0d1424;
+      --card: #111827;
+      --border: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 11, 20, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 900; font-size: 1.25rem; color: var(--accent); letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+    .nav-links { display: flex; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    header {
+      text-align: center; padding: 64px 20px 54px;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 72%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--accent);
+      padding: 6px 16px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    header h1 { font-size: 2.3rem; margin: 0 0 12px; line-height: 1.25; font-weight: 800; }
+    header p { color: var(--muted); max-width: 620px; margin: 0 auto 26px; font-size: 1.05rem; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none;
+      cursor: pointer; border: none; font-size: 0.95rem; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary { background: var(--accent); color: #090d16; box-shadow: 0 4px 16px var(--accent-glow); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--card); border-color: var(--accent); }
+    .btn-wa { background: #10b981; color: #052e16; }
+    .btn-wa:hover { background: #059669; color: #fff; transform: translateY(-2px); }
+
+    /* Container */
+    .container { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+
+    /* Interactive Service Selector Cards (Klik -> Pindah Tab & Scroll Otomatis) */
+    .selector-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 36px;
+    }
+    .service-card-btn {
+      background: linear-gradient(145deg, #111827, #0b111e);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; text-align: left;
+      cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden;
+      color: var(--text); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .service-card-btn:hover {
+      border-color: var(--accent); transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 15px var(--accent-glow);
+    }
+    .service-card-btn .icon-box {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 14px;
+    }
+    .service-card-btn h3 { margin: 0 0 6px; font-size: 1.18rem; color: var(--accent); }
+    .service-card-btn p { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
+    .service-card-btn .go-link {
+      font-size: 0.85rem; font-weight: 700; color: var(--success);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    /* Promo Box */
+    .promo-box {
+      background: linear-gradient(145deg, #111827, #0f172a);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px; padding: 28px 24px; margin-bottom: 36px;
+    }
+    .promo-header { text-align: center; margin-bottom: 22px; }
+    .promo-header h2 { color: var(--accent); margin: 0 0 8px; font-size: 1.5rem; }
+    .promo-header p { margin: 0; color: #e2e8f0; }
+    .service-list {
+      list-style: none; padding: 0; margin: 0 0 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .service-list li {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 10px; font-size: 0.93rem;
+    }
+    .why-box {
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 20px;
+    }
+    .why-box h3 { margin: 0 0 12px; color: var(--success); font-size: 1.05rem; }
+    .why-items { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 0.9rem; font-weight: 600; }
+    .why-items span { background: var(--bg); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Card & Tab Bar Navigation */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 36px;
+      scroll-margin-top: 80px;
+    }
+    .section-title { font-size: 1.5rem; color: var(--accent); margin: 0 0 6px; }
+    .section-sub { color: var(--muted); margin: 0 0 22px; font-size: 0.95rem; }
+
+    /* Modern Segmented Tab Bar */
+    .tab-bar-wrapper {
+      background: var(--bg); padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border); display: grid;
+      grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 24px;
+    }
+    @media (max-width: 600px) {
+      .tab-bar-wrapper { grid-template-columns: 1fr; }
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none;
+      padding: 12px 14px; border-radius: 9px; cursor: pointer;
+      font-weight: 700; font-size: 0.92rem; transition: all 0.25s ease;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: var(--accent); color: #090d16;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .tab-content { display: none; animation: fadeIn 0.35s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Table & Action button inside table */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .btn-pilih {
+      background: rgba(245, 158, 11, 0.15); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: 0.2s; white-space: nowrap;
+    }
+    .btn-pilih:hover { background: var(--accent); color: #090d16; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid #334155; background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .price-box {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 16px; border-radius: 10px; margin: 20px 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .price-box span { font-size: 0.95rem; color: var(--muted); }
+    .price-box strong { font-size: 1.4rem; color: var(--success); }
+
+    /* Grid Testimoni */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .mini-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .mini-card h4 { margin: 0 0 8px; color: var(--accent); }
+    .mini-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .testi-img {
+      width: 100%; height: 150px; object-fit: cover; border-radius: 8px;
+      background: #1e293b; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; border: 1px dashed #334155;
+    }
+
+    /* Cek Status */
+    .status-bar { display: flex; gap: 10px; }
+    .status-result {
+      margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--bg);
+      border: 1px solid var(--border); display: none;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px; margin-bottom: 10px;
+    }
+    summary { font-weight: 600; cursor: pointer; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    footer {
+      text-align: center; padding: 30px 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="brand">⚡ @JA STORE</div>
+    <div class="nav-links">
+      <a href="#pilih-layanan">Layanan</a>
+      <a href="#harga" onclick="pilihTabDanScroll('tab-gendong')">Harga</a>
+      <a href="#order">Order</a>
+      <a href="#status">Cek Status</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="badge">🔥 JASA JOKI RANK & JOKI GENDONG 🔥</div>
+    <h1>@JA STORE — Push Rank MLBB<br/>Cepat, Aman & Profesional</h1>
+    <p>Mau naik rank tapi susah push sendirian? Tenang, kami siap bantu! 🚀</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="pilihTabDanScroll('tab-gendong')">🤝 Pilih Joki Gendong</button>
+      <button class="btn btn-outline" onclick="pilihTabDanScroll('tab-bintang')">🏆 Pilih Joki Rank</button>
+      <a href="https://wa.me/6283199318699?text=Halo%20Admin%20%40JA%20STORE%2C%20saya%20mau%20cek%20harga%20dan%20ketersediaan%20slot%20joki%20MLBB!" target="_blank" class="btn btn-wa">💬 Chat Admin</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- KARTU PILIH LAYANAN CEPAT (KLIK -> OTOMATIS PINDAH KE TAB HARGA YANG SESUAI) -->
+    <section id="pilih-layanan">
+      <h2 class="section-title" style="text-align: center;">Pilih Kategori Layanan</h2>
+      <p class="section-sub" style="text-align: center;">Klik salah satu layanan di bawah untuk langsung membuka daftar harga & tab pemesanannya.</p>
+
+      <div class="selector-grid">
+        <div class="service-card-btn" onclick="pilihTabDanScroll('tab-gendong')">
+          <div>
+            <div class="icon-box">🤝</div>
+            <h3>Joki Gendong Rank (Mabar)</h3>
+            <p>Main bareng mode Ranked tanpa perlu kasih akun. Mulai dari Rp 4.000 – Rp 10.000 / match.</p>
+          </div>
+          <span class="go-link">Lihat Tab Joki Gendong &rarr;</span>
+        </div>
+
+        <div class="service-card-btn" onclick="pilihTabDanScroll('tab-bintang')">
+          <div>
+            <div class="icon-box">🏆</div>
+            <h3>Joki Rank (Per Bintang)</h3>
+            <p>Terima beres naik bintang sesuai target rank Anda. Dikerjakan manual & privasi aman.</p>
+          </div>
+          <span class="go-link">Lihat Tab Joki Bintang &rarr;</span>
+        </div>
+
+        <div class="service-card-btn" onclick="pilihTabDanScroll('tab-paket')">
+          <div>
+            <div class="icon-box">📦</div>
+            <h3>Paket Borongan Rank</h3>
+            <p>Lebih hemat untuk naik tier (Epic ke Legend, Legend ke Mythic, Grading, dll).</p>
+          </div>
+          <span class="go-link">Lihat Tab Paket Borongan &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICELIST DENGAN TAB BAR INTERAKTIF -->
+    <section id="harga" class="card">
+      <h2 class="section-title">Daftar Harga Joki — @JA STORE</h2>
+      <p class="section-sub">Klik tombol <b>"Order Ini"</b> pada baris harga untuk otomatis mengisi Form Pemesanan di bawah.</p>
+
+      <!-- TAB BAR -->
+      <div class="tab-bar-wrapper">
+        <button id="btn-tab-gendong" class="tab-btn active" onclick="bukaTab('tab-gendong')">
+          🤝 Joki Gendong Rank
+        </button>
+        <button id="btn-tab-bintang" class="tab-btn" onclick="bukaTab('tab-bintang')">
+          🏆 Joki Per Bintang
+        </button>
+        <button id="btn-tab-paket" class="tab-btn" onclick="bukaTab('tab-paket')">
+          📦 Paket Borongan
+        </button>
+      </div>
+
+      <!-- TAB 1: JOKI GENDONG MAIN RANK -->
+      <div id="tab-gendong" class="tab-content active">
+        <table>
+          <tr><th>Tier Rank (Mabar Ranked)</th><th>Harga / Match</th><th>Aksi</th></tr>
+          <tr>
+            <td><b>Epic / Legend</b><br/><small style="color:var(--muted)">Mabar push rank bareng penjoki pro</small></td>
+            <td><b style="color:var(--success)">Rp 4.000</b> / match</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('gendong-epic')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic</b><br/><small style="color:var(--muted)">Mabar push rank bareng penjoki pro</small></td>
+            <td><b style="color:var(--success)">Rp 5.000</b> / match</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('gendong-mythic')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic Honor</b><br/><small style="color:var(--muted)">Mabar push rank bareng penjoki pro</small></td>
+            <td><b style="color:var(--success)">Rp 6.000</b> / match</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('gendong-honor')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic Glory</b><br/><small style="color:var(--muted)">Mabar push rank bareng penjoki pro</small></td>
+            <td><b style="color:var(--success)">Rp 8.000</b> / match</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('gendong-glory')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic Immortal</b><br/><small style="color:var(--muted)">Mabar push rank bareng penjoki pro</small></td>
+            <td><b style="color:var(--success)">Rp 10.000</b> / match</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('gendong-immortal')">Order Ini</button></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- TAB 2: JOKI PER BINTANG -->
+      <div id="tab-bintang" class="tab-content">
+        <table>
+          <tr><th>Tier Rank</th><th>Harga / Bintang</th><th>Aksi</th></tr>
+          <tr>
+            <td><b>Master / Grandmaster</b><br/><small style="color:var(--muted)">Order 5+ Gratis 1 Bintang</small></td>
+            <td><b style="color:var(--success)">Rp 3.000</b> / bintang</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('rank-gm')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Epic</b><br/><small style="color:var(--muted)">Order 5+ Gratis 1 Bintang</small></td>
+            <td><b style="color:var(--success)">Rp 5.000</b> / bintang</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('rank-epic')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Legend</b><br/><small style="color:var(--muted)">Order 5+ Gratis 1 Bintang</small></td>
+            <td><b style="color:var(--success)">Rp 7.000</b> / bintang</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('rank-legend')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic (1–24 Bintang)</b><br/><small style="color:var(--muted)">Free Request Hero</small></td>
+            <td><b style="color:var(--success)">Rp 12.000</b> / bintang</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('rank-mythic')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic Honor (25–49)</b><br/><small style="color:var(--muted)">Free Request Hero</small></td>
+            <td><b style="color:var(--success)">Rp 15.000</b> / bintang</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('rank-honor')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic Glory (50+)</b><br/><small style="color:var(--muted)">Prioritas Antrean</small></td>
+            <td><b style="color:var(--success)">Rp 20.000</b> / bintang</td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('rank-glory')">Order Ini</button></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- TAB 3: PAKET BORONGAN -->
+      <div id="tab-paket" class="tab-content">
+        <table>
+          <tr><th>Paket Rank</th><th>Harga Paket</th><th>Aksi</th></tr>
+          <tr>
+            <td><b>Epic V &rarr; Legend V</b><br/><small style="color:var(--muted)">Estimasi 1 Hari</small></td>
+            <td><b style="color:var(--success)">Rp 110.000</b></td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('paket-epic-legend')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Legend V &rarr; Mythic</b><br/><small style="color:var(--muted)">Estimasi 1–2 Hari</small></td>
+            <td><b style="color:var(--success)">Rp 155.000</b></td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('paket-legend-mythic')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic Grading (10 Match)</b><br/><small style="color:var(--muted)">Estimasi 1 Hari</small></td>
+            <td><b style="color:var(--success)">Rp 115.000</b></td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('paket-grading')">Order Ini</button></td>
+          </tr>
+          <tr>
+            <td><b>Mythic &rarr; Mythic Honor</b><br/><small style="color:var(--muted)">Estimasi 2–3 Hari</small></td>
+            <td><b style="color:var(--success)">Rp 275.000</b></td>
+            <td><button class="btn-pilih" onclick="pilihPaketOrder('paket-mythic-honor')">Order Ini</button></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORM ORDER -->
+    <section id="order" class="card">
+      <h2 class="section-title">Form Pemesanan Otomatis</h2>
+      <p class="section-sub">Isi data di bawah, total harga otomatis terhitung dan langsung terhubung ke WhatsApp Admin <b>@JA STORE</b>.</p>
+
+      <div class="form-grid">
+        <div>
+          <label>Nama / Panggilan</label>
+          <input type="text" id="nama" placeholder="Contoh: Rian" />
+        </div>
+        <div>
+          <label>ID & Server MLBB</label>
+          <input type="text" id="idml" placeholder="Contoh: 123456789 (2021)" />
+        </div>
+        <div>
+          <label>Metode / Login Via</label>
+          <select id="loginVia">
+            <option value="Mabar Ranked (Joki Gendong — Tanpa Login Akun)">Mabar Ranked (Joki Gendong — Tanpa Login Akun)</option>
+            <option value="Moonton">Moonton (Joki Rank)</option>
+            <option value="VK">VK (Joki Rank)</option>
+            <option value="TikTok">TikTok (Joki Rank)</option>
+            <option value="Facebook">Facebook (Joki Rank)</option>
+          </select>
+        </div>
+        <div>
+          <label>Jenis Layanan</label>
+          <select id="layanan" onchange="sinkronMetode(); hitungTotal()">
+            <optgroup label="🤝 Joki Gendong Main Rank (Mabar Ranked / Match)">
+              <option id="gendong-epic" value="4000" data-satuan="Match" data-tipe="gendong">Gendong Rank Epic / Legend (Rp 4.000/match)</option>
+              <option id="gendong-mythic" value="5000" data-satuan="Match" data-tipe="gendong" selected>Gendong Rank Mythic (Rp 5.000/match)</option>
+              <option id="gendong-honor" value="6000" data-satuan="Match" data-tipe="gendong">Gendong Rank Mythic Honor (Rp 6.000/match)</option>
+              <option id="gendong-glory" value="8000" data-satuan="Match" data-tipe="gendong">Gendong Rank Mythic Glory (Rp 8.000/match)</option>
+              <option id="gendong-immortal" value="10000" data-satuan="Match" data-tipe="gendong">Gendong Rank Mythic Immortal (Rp 10.000/match)</option>
+            </optgroup>
+            <optgroup label="🏆 Joki Rank (Per Bintang)">
+              <option id="rank-gm" value="3000" data-satuan="Bintang" data-tipe="joki">Joki Rank Grandmaster (Rp 3.000/bintang)</option>
+              <option id="rank-epic" value="5000" data-satuan="Bintang" data-tipe="joki">Joki Rank Epic (Rp 5.000/bintang)</option>
+              <option id="rank-legend" value="7000" data-satuan="Bintang" data-tipe="joki">Joki Rank Legend (Rp 7.000/bintang)</option>
+              <option id="rank-mythic" value="12000" data-satuan="Bintang" data-tipe="joki">Joki Rank Mythic (Rp 12.000/bintang)</option>
+              <option id="rank-honor" value="15000" data-satuan="Bintang" data-tipe="joki">Joki Rank Mythic Honor (Rp 15.000/bintang)</option>
+              <option id="rank-glory" value="20000" data-satuan="Bintang" data-tipe="joki">Joki Rank Mythic Glory (Rp 20.000/bintang)</option>
+            </optgroup>
+            <optgroup label="📦 Paket Borongan">
+              <option id="paket-epic-legend" value="110000" data-satuan="Paket" data-tipe="joki">Paket Epic V ke Legend V (Rp 110.000)</option>
+              <option id="paket-legend-mythic" value="155000" data-satuan="Paket" data-tipe="joki">Paket Legend V ke Mythic (Rp 155.000)</option>
+              <option id="paket-grading" value="115000" data-satuan="Paket" data-tipe="joki">Paket Mythic Grading (Rp 115.000)</option>
+              <option id="paket-mythic-honor" value="275000" data-satuan="Paket" data-tipe="joki">Paket Mythic ke Mythic Honor (Rp 275.000)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label id="labelJumlah">Jumlah Match</label>
+          <input type="number" id="jumlah" value="1" min="1" oninput="hitungTotal()" />
+        </div>
+        <div>
+          <label>Metode Pembayaran</label>
+          <select id="bayar">
+            <option value="QRIS (All E-Wallet/Bank)">QRIS (All E-Wallet/Bank)</option>
+            <option value="DANA">DANA</option>
+            <option value="GoPay">GoPay</option>
+            <option value="OVO">OVO</option>
+            <option value="BCA / Mandiri / BRI">Transfer Bank</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <label>Catatan / Request Target Rank & Hero (Opsional)</label>
+        <input type="text" id="catatan" placeholder="Contoh: Gendong main rank Mythic Honor 5 match, main jam 8 malam" />
+      </div>
+
+      <div class="price-box">
+        <span>Total Estimasi Pembayaran:</span>
+        <strong id="totalHarga">Rp 5.000</strong>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="kirimWA()">
+        🚀 Lanjut Order ke Admin @JA STORE via WhatsApp
+      </button>
+    </section>
+
+    <!-- DESKRIPSI & KEUNGGULAN TOKO -->
+    <section id="layanan" class="promo-box">
+      <div class="promo-header">
+        <h2>✨ Layanan Kami — @JA STORE</h2>
+        <p>Mau naik rank tapi susah push sendirian? Tenang, kami siap bantu! 🚀</p>
+      </div>
+
+      <ul class="service-list">
+        <li>🏆 <b>Joki Rank</b> – Bantu naik rank sesuai target kamu.</li>
+        <li>🤝 <b>Joki Gendong</b> – Main bareng dan bantu kamu push rank.</li>
+        <li>⚡ <b>Pengerjaan cepat dan profesional.</b></li>
+        <li>🔒 <b>Akun dijaga dengan baik dan privasi terjamin.</b></li>
+        <li>💬 <b>Fast response dan pelayanan ramah.</b></li>
+      </ul>
+
+      <div class="why-box">
+        <h3>KENAPA HARUS JOKI DI SINI?</h3>
+        <div class="why-items">
+          <span>✅ Harga bersahabat</span>
+          <span>✅ Pelayanan terpercaya</span>
+          <span>✅ Bisa request target rank</span>
+          <span>✅ Mengutamakan kepuasan pelanggan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CEK STATUS ORDER -->
+    <section id="status" class="card">
+      <h2 class="section-title">Cek Status Pengerjaan</h2>
+      <p class="section-sub">Masukkan Kode Order yang diberikan admin @JA STORE (Contoh: <b>JA-001</b> atau <b>JA-002</b>).</p>
+      <div class="status-bar">
+        <input type="text" id="kodeOrder" placeholder="Masukkan kode order..." />
+        <button class="btn btn-primary" onclick="cekStatus()">Cek</button>
+      </div>
+      <div id="hasilStatus" class="status-result"></div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="card">
+      <h2 class="section-title">Bukti Pengerjaan & Testimoni</h2>
+      <p class="section-sub">Hasil match ranked terbaru dari pelanggan <b>@JA STORE</b>.</p>
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="testi-img">[Upload testi1.jpg di GitHub]</div>
+          <h4>Epic II &rarr; Mythic</h4>
+          <p>"12 Win Streak MVP terus, pengerjaan cepat banget gak sampai sehari!" — <b>Andi</b></p>
+        </div>
+        <div class="mini-card">
+          <div class="testi-img">[Upload testi2.jpg di GitHub]</div>
+          <h4>Joki Gendong Main Rank</h4>
+          <p>"Digendong mabar ranked Mythic Glory cuma 8rb/match tanpa ribet kasih akun, ramah banget adminnya!" — <b>Dimas</b></p>
+        </div>
+        <div class="mini-card">
+          <div class="testi-img">[Upload testi3.jpg di GitHub]</div>
+          <h4>Mythic &rarr; Mythic Honor</h4>
+          <p>"Push rank kilat dan winrate terjaga, admin @JA STORE fast respon." — <b>Salsa</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card">
+      <h2 class="section-title">Aturan & FAQ</h2>
+      <details>
+        <summary>Apa beda Joki Rank dan Joki Gendong Rank?</summary>
+        <p><b>Joki Rank</b> dikerjakan langsung oleh penjoki kami di akun Anda. <b>Joki Gendong Rank</b> adalah mabar mode Ranked bersama penjoki pro kami tanpa perlu memberikan akses login akun Anda.</p>
+      </details>
+      <details>
+        <summary>Apa yang harus dilakukan sebelum akun dijoki?</summary>
+        <p>Untuk Joki Rank, harap matikan sementara <b>Verifikasi 2 Langkah / New Device Verification</b> pada akun Moonton agar penjoki @JA STORE bisa langsung login tanpa menunggu kode OTP.</p>
+      </details>
+      <details>
+        <summary>Bolehkah login saat proses Joki Rank berlangsung?</summary>
+        <p>Dilarang keras menabrak (login) akun saat proses joki sedang berjalan. Jika terjadi tabrakan sebanyak 3x, order dianggap selesai.</p>
+      </details>
+    </section>
+
+  </div>
+
+  <footer>
+    <p style="margin: 0 0 6px; color: #f8fafc; font-weight: 600;">🔥 PUSH RANK? SERAHKAN PADA KAMI! 🔥</p>
+    <p style="margin: 0 0 8px;">Terima kasih sudah berkunjung ke toko kami ❤️</p>
+    © 2026 <b>@JA STORE</b> • Jasa Joki Rank & Joki Gendong Rank MLBB
+  </footer>
+
+  <script>
+    // 1. NOMOR WHATSAPP @JA STORE
+    const NOMOR_WA = "6283199318699";
+
+    // 2. DATA STATUS ORDER
+    const DATA_ORDER = {
+      "JA-001": { nama: "Andi", paket: "Mythic 10 Bintang", status: "✅ SELESAI (10/10 Bintang)" },
+      "JA-002": { nama: "Budi", paket: "Gendong Rank Mythic Honor 5 Match", status: "⏳ SEDANG DIKERJAKAN (Progress: 3/5 Match)" }
+    };
+
+    // Fungsi pindah tab
+    function bukaTab(tabId) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.getElementById("btn-" + tabId).classList.add("active");
+    }
+
+    // Fungsi klik tombol layanan -> pindah ke tab bar & scroll halus ke bagian harga
+    function pilihTabDanScroll(tabId) {
+      bukaTab(tabId);
+      const target = document.getElementById("harga");
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Fungsi klik "Order Ini" di dalam tabel -> otomatis isi dropdown order & scroll ke form order
+    function pilihPaketOrder(optionId) {
+      const select = document.getElementById("layanan");
+      select.value = document.getElementById(optionId).value;
+      // Set exact option by id
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].id === optionId) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      sinkronMetode();
+      hitungTotal();
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Sinkronkan metode login otomatis sesuai layanan yang dipilih
+    function sinkronMetode() {
+      const select = document.getElementById("layanan");
+      const tipe = select.options[select.selectedIndex].getAttribute("data-tipe");
+      const loginSelect = document.getElementById("loginVia");
+      if (tipe === "gendong") {
+        loginSelect.selectedIndex = 0; // Mabar Ranked
+      } else if (loginSelect.selectedIndex === 0) {
+        loginSelect.selectedIndex = 1; // Moonton
+      }
+    }
+
+    function hitungTotal() {
+      const select = document.getElementById("layanan");
+      const harga = parseInt(select.value);
+      const satuan = select.options[select.selectedIndex].getAttribute("data-satuan");
+      const jumlah = parseInt(document.getElementById("jumlah").value) || 0;
+
+      document.getElementById("labelJumlah").innerText = "Jumlah " + satuan;
+      const total = harga * jumlah;
+      document.getElementById("totalHarga").innerText = "Rp " + total.toLocaleString("id-ID");
+    }
+
+    function kirimWA() {
+      const nama = document.getElementById("nama").value.trim();
+      const idml = document.getElementById("idml").value.trim();
+      const loginVia = document.getElementById("loginVia").value;
+      const select = document.getElementById("layanan");
+      const layananText = select.options[select.selectedIndex].text;
+      const satuan = select.options[select.selectedIndex].getAttribute("data-satuan");
+      const jumlah = document.getElementById("jumlah").value;
+      const bayar = document.getElementById("bayar").value;
+      const catatan = document.getElementById("catatan").value.trim() || "-";
+      const total = document.getElementById("totalHarga").innerText;
+
+      if (!nama || !idml) {
+        alert("Harap isi Nama dan ID/Server MLBB terlebih dahulu!");
+        return;
+      }
+
+      const pesan =
+        `Halo Admin *@JA STORE*, saya mau order Joki MLBB:%0A%0A` +
+        `• *Nama:* ${nama}%0A` +
+        `• *ID/Server:* ${idml}%0A` +
+        `• *Metode Joki/Login:* ${loginVia}%0A` +
+        `• *Layanan:* ${layananText}%0A` +
+        `• *Jumlah:* ${jumlah} ${satuan}%0A` +
+        `• *Pembayaran:* ${bayar}%0A` +
+        `• *Catatan:* ${catatan}%0A` +
+        `• *Total:* ${total}%0A%0A` +
+        `Mohon info ketersediaan slot & pembayaran ya Min!`;
+
+      window.open(`https://wa.me/${NOMOR_WA}?text=${pesan}`, "_blank");
+    }
+
+    function cekStatus() {
+      const kode = document.getElementById("kodeOrder").value.trim().toUpperCase();
+      const box = document.getElementById("hasilStatus");
+      box.style.display = "block";
+
+      if (DATA_ORDER[kode]) {
+        const d = DATA_ORDER[kode];
+        box.innerHTML = `<strong>Kode: ${kode}</strong><br/>Pemesan: ${d.nama} (${d.paket})<br/>Status: <b>${d.status}</b>`;
+      } else {
+        box.innerHTML = `❌ Kode order <b>${kode || "(kosong)"}</b> tidak ditemukan. Pastikan kode sesuai dengan yang diberikan admin @JA STORE.`;
+      }
+    }
+  </script>
+
+</body>
+</html>
